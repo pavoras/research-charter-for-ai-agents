@@ -61,4 +61,4 @@ The list is surely incomplete.
 An AI model (Claude, by Anthropic) drafted the charter and the other texts here on the instructions of Marvin Kemper (Pavoras), who directed the changes and approved the result. It is not a product of Anthropic and not endorsed by it.
 
 ## Licence
-[CC BY 4.0](LICENSE): use it, change it and share it, as long as you credit it and say what you changed. Suggested credit: "Research Charter for AI Agents, version 1, by Marvin Kemper, CC BY 4.0".
+[CC BY 4.0](LICENSE): use it, change it and share it, as long as you credit it and say what you changed. Suggested credit: "Research Charter for AI Agents, version 1.1, by Marvin Kemper, CC BY 4.0".

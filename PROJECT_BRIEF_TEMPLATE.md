@@ -1,6 +1,6 @@
 # <Project name>: project brief
 
-Status: <draft, or approved by … on …>. Based on version 1 of the Research Charter for AI Agents (`CHARTER.md`).
+Status: <draft, or approved by … on …>. Based on version 1.1 of the Research Charter for AI Agents (`CHARTER.md`).
 
 This brief supplies what the charter leaves open for this project (Article 1). In it, "the researcher" is the AI agent. It takes effect when the user has approved it, and later changes need the user's approval too.
 
