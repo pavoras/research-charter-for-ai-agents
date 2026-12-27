@@ -4,7 +4,7 @@ A simple setup for an independent AI research agent: a set of rules, a blank pro
 
 It is a low-effort starting point for any field, meant to help keep an agent on track when it works alone for a long time, and to make good research more likely when people without a research background work with AI agents. It is not an official guideline and not a proven method.
 
-**Version 1, December 2026.**
+**Version 1.1, December 2026.**
 
 | File | What it is | Who it is for |
 |---|---|---|
