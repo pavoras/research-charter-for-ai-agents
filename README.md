@@ -31,7 +31,7 @@ The agent then copies the files and goes through the project brief with you. It 
 If you prefer to do it by hand:
 1. Copy `CHARTER.md` and `AMENDMENTS.md` into your project and leave the charter unchanged.
 2. Fill in `PROJECT_BRIEF_TEMPLATE.md`, or work it out together with your agent, and save it as `PROJECT.md`. Note your approval and the date at the top.
-3. Make sure the agent reads `CHARTER.md` and `PROJECT.md` in full at the start, and again whenever its working context has been shortened. If your tool can load files automatically, set that up.
+3. Load the full text of `CHARTER.md` through the instruction file your tool reads at every start, for example `CLAUDE.md` or `AGENTS.md`, and add a line there that `PROJECT.md` and `STATUS.md` are to be read at the start and again whenever the context has been shortened. Step 4 of [`SETUP.md`](SETUP.md) shows how for several tools.
 4. Use technical means, such as permissions, to lock what must not be opened or sent. The text alone enforces nothing.
 
 ## What to expect

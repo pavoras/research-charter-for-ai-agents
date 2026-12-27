@@ -34,8 +34,34 @@ Use other names or places if the user or the project already has a convention, a
 5. Mark what cannot be settled yet as "open", with the point at which it has to be settled, and write "none" where a section does not apply. Leave no section empty.
 6. If the user wants to depart from a rule of the charter, record it in section 13 as the user's decision (Article 1.3).
 
-## 4. Make sure the rules are read again
-Your working context will be shortened or lost at some point, and the rules go with it (Article 10.3). Add a short instruction to the file in the project folder that your tool loads at the start of a session (often `AGENTS.md` or `CLAUDE.md`), keeping what is already in it: read `CHARTER.md`, `PROJECT.md` and `STATUS.md` in full before any work, and again after every shortening of the context. If your tool can run something automatically at that moment, propose it to the user. Once it is set up, test that it really runs, in a session started the way the user normally starts one: it can fail without any message, for example when the tool loads its settings from a different folder.
+## 4. Keep the charter in your context
+Your working context will be shortened at some point. What you had only read into the conversation is then left as a summary or lost, and you cannot notice which rule is missing (Article 10.3). So load the charter in a way that does not depend on you remembering it.
+
+**General rule.** Put the full text of the charter where your tool
+1. loads it by itself at the start of every session,
+2. supplies it again word for word after the context has been shortened, and
+3. applies it to this project only.
+
+In most tools this is the project's instruction file, in the folder where the user starts the session. A skill, or a file that is opened when needed, is weaker: somebody has to think of calling it. Refer to `CHARTER.md` if the tool then inserts its full text; otherwise paste the text in. A plain mention of the file name is not enough.
+
+`PROJECT.md` and `STATUS.md` need not be loaded this way, because they change and can be long. Add this line to the same instruction file instead, so that it is always in view:
+
+> Before any other work, at the start of a session and again whenever the context has been shortened or summarised, read `PROJECT.md` and `STATUS.md` in full. Exception: a helper or reviewer with a bounded task reads what that task names.
+
+If the finished brief is short, it can also be loaded the same way as the charter; then its limits cannot be forgotten.
+
+| Tool (as of December 2026) | Where | How | Watch out for |
+|---|---|---|---|
+| Claude Code | `CLAUDE.md` | a line of its own: `@CHARTER.md` | Put it in the start folder: from a subfolder it is loaded only when needed and can be lost when the context is shortened. If the project has only an `AGENTS.md`, put the line there, or begin the new `CLAUDE.md` with `@AGENTS.md`, because a `CLAUDE.md` replaces it. [Documentation](https://code.claude.com/docs/en/memory) |
+| Codex | `AGENTS.md` | paste the full text; the guide names no way to insert another file | All instruction files together may have 32 KiB by default. An `AGENTS.override.md` in the same folder replaces the file. The guide does not say what happens after shortening, so test it. [Documentation](https://developers.openai.com/codex/guides/agents-md) |
+| Gemini in Antigravity | `AGENTS.md` or `GEMINI.md` | `@[charter](CHARTER.md)`; a plain `@CHARTER.md` does not insert the text | Anything beyond 24,000 bytes per file, inserted text included, is cut off, and all rules together have a budget of 20,000 tokens. Subfolders are not loaded. [Documentation](https://antigravity.google/docs/rules-workflows) |
+| Gemini CLI | `GEMINI.md` | `@CHARTER.md` | [Documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+
+**Any other tool.** Look in its current documentation for the place that meets the three points of the general rule, and check four things: which file or setting it loads, from which folder, up to what size, and what happens when the context is shortened. If there is no such file, use the project's or assistant's permanent instructions. If nothing is permanent, look for a way to insert the text automatically after each shortening. If that is missing too, tell the user that the charter has to be given to you again each time, and note it in section 9 of the brief.
+
+Keep what the instruction file already contains. If you had to paste the charter, `CHARTER.md` remains the original: change the copy only together with it.
+
+**Test it.** Note in `STATUS.md` where you are in this guide. Then ask the user to open a new session the way they normally do and to ask: "Without opening any file: what does Article 12.3 of the charter say, word for word?" That is the end of the charter, so a wrong or missing answer means that the text was not loaded or was cut off. If the tool lets the user shorten the context by hand, have them do that and then ask for a different paragraph, for example Article 5.4, because the summary may still contain the first answer.
 
 ## 5. Propose the barriers
 Go through the brief and list what must not happen by accident: opening evidence kept for a test, passing on protected data, sending messages, publishing, spending money, deleting data. Propose a technical barrier for each, such as file permissions, a check in the code that loads the data, or settings of your tool. Decide with the user whether part of the evidence is kept back (Article 5.3), without opening any data. Write into section 9 of the brief what a barrier will protect and what only the text protects. Set up nothing yet.
