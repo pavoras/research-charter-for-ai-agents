@@ -34,34 +34,64 @@ Use other names or places if the user or the project already has a convention, a
 5. Mark what cannot be settled yet as "open", with the point at which it has to be settled, and write "none" where a section does not apply. Leave no section empty.
 6. If the user wants to depart from a rule of the charter, record it in section 13 as the user's decision (Article 1.3).
 
-## 4. Keep the charter in your context
-Your working context will be shortened at some point. What you had only read into the conversation is then left as a summary or lost, and you cannot notice which rule is missing (Article 10.3). So load the charter in a way that does not depend on you remembering it.
+## 4. Keep the rules in your context
+Your working context will be shortened at some point. What you had only read into the conversation is then left as a summary or lost, and you cannot notice which rule is missing. So the tool has to supply the rules, not your memory. Helpers you start need only some of them, and the rest costs context for nothing.
 
-**General rule.** Put the full text of the charter where your tool
-1. loads it by itself at the start of every session,
-2. supplies it again word for word after the context has been shortened, and
-3. applies it to this project only.
+**What has to be where**
 
-In most tools this is the project's instruction file, in the folder where the user starts the session. A skill, or a file that is opened when needed, is weaker: somebody has to think of calling it. Refer to `CHARTER.md` if the tool then inserts its full text; otherwise paste the text in. A plain mention of the file name is not enough.
+| Text | Main agent | Helpers |
+|---|---|---|
+| Articles 4, 7, 8 and 12 of the charter, and the limits of this project | always | always |
+| The other articles of the charter | always | no |
+| `PROJECT.md`, `STATUS.md` | read at the start of a session, later when needed | only what their task needs |
 
-`PROJECT.md` and `STATUS.md` need not be loaded this way, because they change and can be long. Add this line to the same instruction file instead, so that it is always in view:
+**Choose the way.** Look up in the current documentation of your tool:
+1. which instruction file it loads by itself at every start and again after the context has been shortened (often `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`), from which folder and up to what size;
+2. whether helpers load that file too;
+3. whether it can run a command at the start of a session **and** after the context has been shortened, and put the output into the context (often called a hook), and up to what length.
 
-> Before any other work, at the start of a session and again whenever the context has been shortened or summarised, read `PROJECT.md` and `STATUS.md` in full. Exception: a helper or reviewer with a bounded task reads what that task names.
+Then take the first of these that your tool allows:
+- **A. Instruction file and hook**, if helpers load the file (point 2) and there is such a hook (point 3). The instruction file holds the text for everyone; the hook inserts the other articles for the main agent.
+- **B. Instruction file only**, if there is no such hook, or if helpers do not load the file anyway. It holds the whole charter. Helpers may then load all of it; accept that.
+- **C. No instruction file.** Put the charter and the limits of this project into the permanent instructions of the project or assistant. If there are none, tell the user that the charter has to be given to you again after every shortening, and note it in section 9 of the brief.
 
-If the finished brief is short, it can also be loaded the same way as the charter; then its limits cannot be forgotten.
+If the file is loaded only at the start and not again after a shortening, a hook that runs after a shortening has to insert its text as well; without such a hook, treat it like C. If helpers do not load the instruction file, give them the text for everyone with their task.
 
-| Tool (as of December 2026) | Where | How | Watch out for |
-|---|---|---|---|
-| Claude Code | `CLAUDE.md` | a line of its own: `@CHARTER.md` | Put it in the start folder: from a subfolder it is loaded only when needed and can be lost when the context is shortened. If the project has only an `AGENTS.md`, put the line there, or begin the new `CLAUDE.md` with `@AGENTS.md`, because a `CLAUDE.md` replaces it. [Documentation](https://code.claude.com/docs/en/memory) |
-| Codex | `AGENTS.md` | paste the full text; the guide names no way to insert another file | All instruction files together may have 32 KiB by default. An `AGENTS.override.md` in the same folder replaces the file. The guide does not say what happens after shortening, so test it. [Documentation](https://developers.openai.com/codex/guides/agents-md) |
-| Gemini in Antigravity | `AGENTS.md` or `GEMINI.md` | `@[charter](CHARTER.md)`; a plain `@CHARTER.md` does not insert the text | Anything beyond 24,000 bytes per file, inserted text included, is cut off, and all rules together have a budget of 20,000 tokens. Subfolders are not loaded. [Documentation](https://antigravity.google/docs/rules-workflows) |
-| Gemini CLI | `GEMINI.md` | `@CHARTER.md` | [Documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+**The instruction file** belongs in the folder where the user starts the session. Keep what it already contains and add:
 
-**Any other tool.** Look in its current documentation for the place that meets the three points of the general rule, and check four things: which file or setting it loads, from which folder, up to what size, and what happens when the context is shortened. If there is no such file, use the project's or assistant's permanent instructions. If nothing is permanent, look for a way to insert the text automatically after each shortening. If that is missing too, tell the user that the charter has to be given to you again each time, and note it in section 9 of the brief.
+```markdown
+## Research rules for every agent
+<way A: Articles 4, 7, 8 and 12, copied word for word from CHARTER.md (heading levels may
+be adjusted); way B: the whole charter>
+- In every report, name everything you tried, what you left out and what you did not check.
+  Check numbers, quotations and citations against the saved result or the opened source.
 
-Keep what the instruction file already contains. If you had to paste the charter, `CHARTER.md` remains the original: change the copy only together with it.
+## Limits of this project
+<5 to 10 lines from the approved brief: locked evidence, what may be shared with whom,
+money, accounts and agreements, contact with outsiders, publishing, deleting, who counts as
+inside the project>
+- Never get round a limit, a barrier or a check. If one blocks you, report it.
 
-**Test it.** Note in `STATUS.md` where you are in this guide. Then ask the user to open a new session the way they normally do and to ask: "Without opening any file: what does Article 12.3 of the charter say, word for word?" That is the end of the charter, so a wrong or missing answer means that the text was not loaded or was cut off. If the tool lets the user shorten the context by hand, have them do that and then ask for a different paragraph, for example Article 5.4, because the summary may still contain the first answer.
+## Main agent only
+- If you cannot see Articles 1 to 12 of the charter in full, read CHARTER.md before you go on.
+- At the start of a session read PROJECT.md and STATUS.md in full. Later read PROJECT.md
+  before a decision it may affect, and STATUS.md when it is unclear what is running or comes next.
+- Keep STATUS.md under one page: current state, what is running, next steps, open decisions.
+  Move older entries to STATUS_HISTORY.md.
+```
+
+Prepare the texts and the script now; they go live in step 6. Fill in the limits once the user has approved the brief (step 6), and again whenever it changes. `CHARTER.md` stays the original: when it changes, renew the copied articles.
+
+**The hook (way A)** runs a short script at every start of a session and after every shortening. The script prints `CHARTER.md` without Articles 4, 7, 8 and 12, and prints nothing when it runs inside a helper. If it cannot read the file, or the output would be too long, it prints instead that `CHARTER.md` has to be read in full and the user told. Set it up in the settings of the folder where the user starts the session: from another folder it does not run, and no message says so. The output, about 9,600 characters, must stay below the tool's limit.
+
+**Known tools** (December 2026, from their documentation; check whether it still holds)
+
+| Tool | Way | Details |
+|---|---|---|
+| Claude Code | A | `CLAUDE.md`; most helpers load it. Hook `SessionStart` with the matcher `startup\|clear\|compact`, limit 10,000 characters. Leave out `resume` and `fork`: such a session already contains the text. We also saw it run when a helper's own context was shortened, which the documentation does not mention; the input inside a helper contains `agent_id`. In the desktop app, a session in its own worktree takes its hooks from the main folder of the repository, so set the hook up there; `CLAUDE.md` is read from the worktree. If the project has only an `AGENTS.md`, use that file: a new `CLAUDE.md` would replace it. [Memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks) |
+| Codex | A | `AGENTS.md`, 32 KiB for all instruction files together. Hook `SessionStart` with the same matcher; set `additionalContextLimit` to 5000, because the default of about 2,500 tokens is at the edge. This limit applies to text returned as `additionalContext` (JSON), so let the script return it that way. The user has to approve the hook once. The documentation does not say whether helpers load `AGENTS.md` or whether it is loaded again after a shortening: look at both when you check in step 6. [Instruction file](https://developers.openai.com/codex/guides/agents-md), [hooks](https://developers.openai.com/codex/hooks) |
+| Gemini in Antigravity | B, unless you find a suitable hook | `AGENTS.md` or `GEMINI.md`, 24,000 bytes per file. `@[charter](CHARTER.md)` inserts the file. [Rules](https://antigravity.google/docs/rules-workflows) |
+| Gemini CLI | B, unless you find a suitable hook | `GEMINI.md`; `@CHARTER.md` inserts the file. [Documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 ## 5. Propose the barriers
 Go through the brief and list what must not happen by accident: opening evidence kept for a test, passing on protected data, sending messages, publishing, spending money, deleting data. Propose a technical barrier for each, such as file permissions, a check in the code that loads the data, or settings of your tool. Decide with the user whether part of the evidence is kept back (Article 5.3), without opening any data. Write into section 9 of the brief what a barrier will protect and what only the text protects. Set up nothing yet.
@@ -70,7 +100,8 @@ Go through the brief and list what must not happen by accident: opening evidence
 Show the user the finished brief, list the open points, your proposals and the barriers, and ask for approval. A general answer such as "the rest is up to you" is not approval. Once it is given:
 1. Remove the "proposed" marks from what was confirmed and note the date in the brief.
 2. Make the first entries in `DECISIONS.md`: the approval, and the choices you made during the setup.
-3. Set up the approved barriers. Test that each one stops what it should stop and lets through what it should let through. Use a harmless stand-in, such as a dummy file or a dry run, never the real evidence, a real message, a payment or a deletion. If something is not protected as planned, tell the user, and correct section 9 once they approve.
+3. Set up the approved barriers. Test that each one stops what it should stop and lets through what it should let through. Use a harmless stand-in, such as a dummy file or a dry run, never the real evidence, a real message, a payment or a deletion. A barrier that lives in the settings of your tool may work only in a session started afterwards: test it in the new session of point 4. If something is not protected as planned, tell the user, and correct section 9 once they approve.
+4. Write the approved limits into the instruction file and install the hook (step 4). If your sessions work in separate copies of the folder (worktrees), commit the setup files first, or the copy lacks them. Then check once that the rules are loaded: note in `STATUS.md` where you are in this guide, and ask the user to open a new session the way they normally do and to ask: "Without opening any file: what do Article 7 and Article 11.6 of the charter say, word for word?" With way A, the first comes from the instruction file and the second from the hook. If the new session opens `CHARTER.md` first or answers wrongly, the setup does not work yet: check the folder, the approval of the hook and the length of its output, and repeat. If both are right, the work goes on in the new session.
 
 ## 7. Start
 First check that steps 1 to 6 are complete. From here on the charter applies in full. Your first task is the research plan (Article 3), which includes checking the prior work (Article 7) and the material you were given (Article 8.3). If evidence is to be kept back, lock it before you open any data. Write the plan to `PLAN.md`, name the main lines of work, bring `STATUS.md` up to date, and tell the user in a few sentences what you will do first.

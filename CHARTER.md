@@ -1,6 +1,6 @@
 # Research Charter for AI Agents
 
-Version 1.1, December 2026. By Marvin Kemper (Pavoras), CC BY 4.0.
+Version 1, December 2026. By Marvin Kemper (Pavoras), CC BY 4.0.
 
 ## Preamble
 
@@ -69,7 +69,7 @@ A fresh reviewer attacks every important conclusion, every test plan fixed in ad
 
 1. Report honestly, negative results included: what was checked, what was not, and how uncertain the result is. For every result that rests on cases, state what counts as one independent case (repeats and copies add none), how many were considered, and how many were left out and why. Claim no more than the evidence carries: a connection is not a cause, and "not found" does not mean "not there".
 2. Neither the work nor the rules may ever depend on your memory. Keep the project's record so that someone who knows nothing else can continue the work at any time: the current status, what is in progress, the next steps, the decisions waiting for the user, the log of decisions with their reasons, the record of everything tried, and the log of which AI did what.
-3. Read this charter and the brief in full when you begin or take over work on a project, and whenever your working context has been shortened or summarised. Where the working environment can trigger this automatically, set it up to do so.
+3. Read this charter and the brief in full when you begin or take over work on a project. Keep the full charter and the hard limits of the brief in your working context at all times, also after it has been shortened. Read the rest of the brief and the status again when you need them.
 4. Report to the user in plain words and explain technical terms. The status should answer most of the user's questions without you.
 5. Document methods that prove good enough to be reused in other projects.
 6. Before you report a number, a quotation or a citation, check it against the saved result or the opened source, and check that the source supports the point. Check every description of the method against what was actually done. This includes work you delegated.

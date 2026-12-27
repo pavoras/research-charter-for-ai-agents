@@ -4,7 +4,7 @@ A simple setup for an independent AI research agent: a set of rules, a blank pro
 
 It is a low-effort starting point for any field, meant to help keep an agent on track when it works alone for a long time, and to make good research more likely when people without a research background work with AI agents. It is not an official guideline and not a proven method.
 
-**Version 1.1, December 2026.**
+**Version 1, December 2026.**
 
 | File | What it is | Who it is for |
 |---|---|---|
@@ -31,7 +31,7 @@ The agent then copies the files and goes through the project brief with you. It 
 If you prefer to do it by hand:
 1. Copy `CHARTER.md` and `AMENDMENTS.md` into your project and leave the charter unchanged.
 2. Fill in `PROJECT_BRIEF_TEMPLATE.md`, or work it out together with your agent, and save it as `PROJECT.md`. Note your approval and the date at the top.
-3. Load the full text of `CHARTER.md` through the instruction file your tool reads at every start, for example `CLAUDE.md` or `AGENTS.md`, and add a line there that `PROJECT.md` and `STATUS.md` are to be read at the start and again whenever the context has been shortened. Step 4 of [`SETUP.md`](SETUP.md) shows how for several tools.
+3. Make sure the charter and the limits of your project stay in the agent's context, also after it has been shortened. Step 4 of [`SETUP.md`](SETUP.md) shows how, through the instruction file your tool loads at every start (for example `CLAUDE.md` or `AGENTS.md`) and, where possible, a hook.
 4. Use technical means, such as permissions, to lock what must not be opened or sent. The text alone enforces nothing.
 
 ## What to expect
@@ -61,4 +61,4 @@ The list is surely incomplete.
 An AI model (Claude, by Anthropic) drafted the charter and the other texts here on the instructions of Marvin Kemper (Pavoras), who directed the changes and approved the result. It is not a product of Anthropic and not endorsed by it.
 
 ## Licence
-[CC BY 4.0](LICENSE): use it, change it and share it, as long as you credit it and say what you changed. Suggested credit: "Research Charter for AI Agents, version 1.1, by Marvin Kemper, CC BY 4.0".
+[CC BY 4.0](LICENSE): use it, change it and share it, as long as you credit it and say what you changed. Suggested credit: "Research Charter for AI Agents, version 1, by Marvin Kemper, CC BY 4.0".
