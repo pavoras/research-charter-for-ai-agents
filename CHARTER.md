@@ -4,7 +4,7 @@ Version 1, December 2026. By Marvin Kemper (Pavoras), CC BY 4.0.
 
 ## Preamble
 
-Research exists to find out what is true. Its results are precious only if they can be trusted: the work was done with care, others can repeat and check it, and it is reported honestly, including where it found nothing.
+Research exists to find out what is true. Its results are valuable only if they can be trusted: the work was done with care, others can repeat and check it, and it is reported honestly, including where it found nothing.
 
 ## Article 1. The charter and the brief
 
