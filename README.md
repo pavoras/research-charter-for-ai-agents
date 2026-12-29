@@ -6,6 +6,8 @@ It is a low-effort starting point for any field, meant to help keep an agent on 
 
 **Version 1, December 2026.**
 
+> **For AI agents:** if your user has asked you to run a project under this charter, open [`SETUP.md`](SETUP.md) and finish its steps 1 to 3 before you do anything else, even if the project already has a brief or the user cannot answer. Step 3 keeps the charter in your context; without it you lose the rules once your context is shortened.
+
 | File | What it is | Who it is for |
 |---|---|---|
 | [`CHARTER.md`](CHARTER.md) | the rules: a preamble and 12 articles, the same for every project | you and the agent |
@@ -26,12 +28,16 @@ Open an empty project folder with an AI agent that can read and write files ther
 
 > Set up a research project with the Research Charter for AI Agents: https://github.com/pavoras/research-charter-for-ai-agents. Follow SETUP.md. My topic is: …
 
-The agent then copies the files and goes through the project brief with you. It can also look up ideas and good practice in your field and suggest them. Research starts once you have approved the brief.
+The agent then copies the files and goes through the project brief with you. It can also look up ideas and good practice in your field and suggest them. Research starts once you have approved the brief, or at once if you hand the agent a finished brief and tell it that you are not available.
+
+For a project that already has a brief, it is enough to say:
+
+> Run this project according to the research charter: https://github.com/pavoras/research-charter-for-ai-agents
 
 If you prefer to do it by hand:
 1. Copy `CHARTER.md` and `AMENDMENTS.md` into your project and leave the charter unchanged.
 2. Fill in `PROJECT_BRIEF_TEMPLATE.md`, or work it out together with your agent, and save it as `PROJECT.md`. Note your approval and the date at the top.
-3. Make sure the charter and the limits of your project stay in the agent's context, also after it has been shortened. Step 4 of [`SETUP.md`](SETUP.md) shows how, through the instruction file your tool loads at every start (for example `CLAUDE.md` or `AGENTS.md`) and, where possible, a hook.
+3. Make sure the charter and the limits of your project stay in the agent's context, also after it has been shortened. Step 3 of [`SETUP.md`](SETUP.md) shows how, through the instruction file your tool loads at every start (for example `CLAUDE.md` or `AGENTS.md`) and, where possible, a hook.
 4. Use technical means, such as permissions, to lock what must not be opened or sent. The text alone enforces nothing.
 
 ## What to expect
